@@ -314,7 +314,7 @@ body {
 /* COMMON SECTIONS */
 
 .section {
-  padding: 100px 10%;
+  padding: 60px 10%;
   scroll-margin-top: 80px;
 }
 
@@ -905,4 +905,230 @@ body {
 .projects-grid {
   grid-template-columns: minmax(0, 650px);
   justify-content: center;
+}
+
+
+/* HOME PAGE STAR ANIMATION */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-repeat: repeat;
+}
+
+.hero::before {
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 120px 100px, #38bdf8, transparent),
+    radial-gradient(1px 1px at 200px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 280px 160px, #7dd3fc, transparent),
+    radial-gradient(1px 1px at 380px 30px, #fff, transparent);
+  background-size: 420px 220px;
+  animation: homeStars 3s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  background-image:
+    radial-gradient(1px 1px at 70px 150px, #fff, transparent),
+    radial-gradient(2px 2px at 180px 30px, #38bdf8, transparent),
+    radial-gradient(1px 1px at 330px 100px, #fff, transparent);
+  background-size: 450px 200px;
+  animation: homeStars 4s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes homeStars {
+  from { opacity: 0.15; }
+  to { opacity: 0.9; }
+}
+
+/* =================================
+   3D FLOATING HERO ANIMATION
+================================= */
+
+.hero-visual {
+  position: relative;
+  perspective: 1000px;
+}
+
+/* Floating profile card */
+.visual-card {
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  animation: profileFloat 5s ease-in-out infinite;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(56, 189, 248, 0.08);
+}
+
+@keyframes profileFloat {
+  0%, 100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotateX(2deg) rotateY(-3deg);
+  }
+}
+
+/* Glowing rotating ring */
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 50%;
+  box-shadow:
+    0 0 25px rgba(56, 189, 248, 0.12),
+    inset 0 0 25px rgba(56, 189, 248, 0.08);
+  animation: ringRotate 12s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 250px;
+  border: 1px dashed rgba(56, 189, 248, 0.3);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  animation: ringReverse 18s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes ringRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringReverse {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(335deg);
+  }
+}
+
+/* Floating technology tags */
+.tag-one {
+  animation: tagFloat 4s ease-in-out infinite;
+}
+
+.tag-two {
+  animation: tagFloat 5s ease-in-out infinite reverse;
+}
+
+@keyframes tagFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* Mobile adjustment */
+@media (max-width: 700px) {
+  .hero-visual::before {
+    width: 270px;
+    height: 270px;
+  }
+
+  .hero-visual::after {
+    width: 310px;
+    height: 210px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .visual-card,
+  .hero-visual::before,
+  .hero-visual::after,
+  .tag-one,
+  .tag-two {
+    animation: none;
+  }
+}
+
+/* SCROLL REVEAL ANIMATIONS */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Animated section scroll button */
+.section-scroll-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 35px auto 10px;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  font-size: 25px;
+  cursor: pointer;
+  animation: scrollButtonFloat 1.5s ease-in-out infinite;
+  transition: background 0.3s ease;
+}
+
+.section-scroll-button:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+@keyframes scrollButtonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-scroll-button {
+    animation: none;
+  }
 }

@@ -1,5 +1,5 @@
-
-import './App.css'
+import { useEffect } from 'react';
+import './App.css';
 
 const skills = [
   'HTML5',
@@ -10,7 +10,7 @@ const skills = [
   'Git',
   'GitHub',
   'Visual Studio Code',
-]
+];
 
 const experiences = [
   {
@@ -28,14 +28,13 @@ const experiences = [
     company: 'V Net Technologies',
     duration: 'June 2025 – June 2026',
     points: [
-      'Develop and maintain responsive web applications for desktop, tablet, and mobile platforms.',
-      'Build reusable and scalable user interface components using React.js, HTML5, CSS3, and JavaScript.',
-      'Improve application performance through code optimization and efficient component design.',
-      'Collaborate with team members and manage source code using Git and GitHub.',
+      'Developed and maintained responsive web applications for desktop, tablet, and mobile platforms.',
+      'Built reusable user interface components using React.js, HTML5, CSS3, and JavaScript.',
+      'Improved application performance through code optimization and efficient component design.',
+      'Collaborated with team members and managed source code using Git and GitHub.',
     ],
   },
-  
-]
+];
 
 const projects = [
   {
@@ -45,10 +44,11 @@ const projects = [
     description:
       'A responsive personal portfolio developed using React.js and CSS to showcase professional experience, technical skills, education, and development work.',
     technologies: ['React.js', 'JavaScript', 'CSS3'],
-    status: 'Currently Developing',
+    status: 'Live',
+    liveDemo: 'https://anushiya-portfolio-live.vercel.app/',
+    github: 'https://github.com/anushiya-168/anushiya-portfolio',
   },
-  
-]
+];
 
 function SectionHeading({ label, title, description }) {
   return (
@@ -57,10 +57,43 @@ function SectionHeading({ label, title, description }) {
       <h2>{title}</h2>
       <p>{description}</p>
     </div>
-  )
+  );
 }
 
 function App() {
+  useEffect(() => {
+  const elements = document.querySelectorAll(
+    '.section-heading, .about-content, .skill-card, .experience-card, .project-card, .education-card, .contact-section'
+  );
+
+  elements.forEach((element, index) => {
+    element.classList.add('scroll-reveal');
+    element.style.transitionDelay = `${(index % 4) * 100}ms`;
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach((element) => {
+      element.classList.add('is-visible');
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  elements.forEach((element) => observer.observe(element));
+
+  return () => observer.disconnect();
+}, []);
   return (
     <div className="portfolio">
 
@@ -111,7 +144,6 @@ function App() {
             </p>
 
             <div className="hero-actions">
-            
               <a href="#projects" className="primary-btn">
                 Explore My Work <span>↗</span>
               </a>
@@ -120,16 +152,22 @@ function App() {
                 Get In Touch
               </a>
 
-
-              <a href="/Anushiya-Resume.pdf" download="Anushiya-Resume.pdf"className="primary-btn">
-                 Download Resume ↓
+              <a
+                href="/Anushiya-Resume.pdf"
+                download="Anushiya-Resume.pdf"
+                className="primary-btn"
+              >
+                Download Resume ↓
               </a>
 
-              <a href="https://github.com/anushiya-168"target="_blank"rel="noopener noreferrer"className="secondary-btn">
-                 GitHub Profile ↗
+              <a
+                href="https://github.com/anushiya-168"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="secondary-btn"
+              >
+                GitHub Profile ↗
               </a>
-
-
             </div>
 
             <div className="hero-location">
@@ -288,8 +326,8 @@ function App() {
         <section className="section projects-section" id="projects">
           <SectionHeading
             label="SELECTED WORK"
-           title="Projects & Development Work"
-           description="A selection of practical development work demonstrating my technical knowledge and problem-solving approach."
+            title="Projects & Development Work"
+            description="A selection of practical development work demonstrating my technical knowledge and problem-solving approach."
           />
 
           <div className="projects-grid">
@@ -313,7 +351,27 @@ function App() {
                   ))}
                 </div>
 
-                <div className="project-status">{project.status}</div>
+                <div className="project-status">
+                  {project.status}
+                </div>
+
+                <div className="project-links">
+                  <a
+                    href={project.liveDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Demo ↗
+                  </a>
+
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub Source ↗
+                  </a>
+                </div>
               </article>
             ))}
           </div>
@@ -372,25 +430,29 @@ function App() {
             <a href="mailto:anushiya.r1712@gmail.com">
               anushiya.r1712@gmail.com
             </a>
+
             <a href="tel:+919344240815">
               +91 9344240815
             </a>
+
             <span>Chennai, Tamil Nadu, India</span>
           </div>
         </section>
 
       </main>
 
+      {/* Footer */}
       <footer className="footer">
         <a href="#home" className="logo">
           ANUSHIYA<span>.</span>
         </a>
+
         <p>Designed and developed by Anushiya R.</p>
         <p>© 2026 All Rights Reserved.</p>
       </footer>
 
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
