@@ -153,8 +153,8 @@ function App() {
               </a>
 
               <a
-                href="/Anushiya-Resume.pdf"
-                download="Anushiya-Resume.pdf"
+                href="/AnushiyaR-Resume.pdf"
+                download="AnushiyaR-Resume.pdf"
                 className="primary-btn"
               >
                 Download Resume ↓
