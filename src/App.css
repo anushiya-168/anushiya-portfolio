@@ -586,6 +586,24 @@ body {
   border-top: 1px solid var(--border);
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.project-links a {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.project-links a:hover {
+  color: #7dd3fc;
+}
+
 /* EDUCATION */
 
 .education-section {
@@ -902,12 +920,6 @@ body {
 .hero-location {
   margin-top: 22px;
 }
-.projects-grid {
-  grid-template-columns: minmax(0, 650px);
-  justify-content: center;
-}
-
-
 /* HOME PAGE STAR ANIMATION */
 
 .hero {

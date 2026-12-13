@@ -4,12 +4,15 @@ import './App.css';
 const skills = [
   'HTML5',
   'CSS3',
-  'JavaScript (ES6+)',
+  'JavaScript(ES6+)',
   'React.js',
-  'Python (Basic)',
+  'Python',
   'Git',
   'GitHub',
   'Visual Studio Code',
+  'NodeJs',
+  'MongoDB',
+  'SQL',
 ];
 
 const experiences = [
@@ -47,6 +50,26 @@ const projects = [
     status: 'Live',
     liveDemo: 'https://anushiya-portfolio-live.vercel.app/',
     github: 'https://github.com/anushiya-168/anushiya-portfolio',
+  },
+  {
+    number: '02',
+    name: 'Helpdesk Management System',
+    category: 'Full-Stack Development',
+    description:
+      'A full-stack helpdesk application for managing support tickets, with user authentication, role-based staff tools, ticket status and priority updates, and password recovery.',
+    technologies: ['React.js', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    github: 'https://github.com/anushiya-168/helpdesk-management-system',
+  },
+
+  {
+    number: '03',
+    name: 'LoveSync -Love compatibility app',
+    category: 'Python Development',
+    description:
+      'A Python-based love compatibility application that analyzes compatibility using names, personality traits, and zodiac signs. It provides compatibility scores, personalized relationship insights, compatibility history, and downloadable PDF reports.',
+    technologies:['Python', 'Streamlit', 'SQLite', 'SHA-256', 'ReportLab'],
+    github: 'https://github.com/anushiya-168/LoveSync',
+    liveDemo: 'https://lovesync.streamlit.app/',
   },
 ];
 
@@ -100,7 +123,7 @@ function App() {
       {/* Navigation */}
       <header className="navbar">
         <a href="#home" className="logo">
-          ANUSHIYA<span>.</span>
+          ANUSHIYA R<span>.</span>
         </a>
 
         <nav className="nav-links">
@@ -121,13 +144,13 @@ function App() {
           <div className="hero-content">
             <span className="availability">
               <span className="availability-dot"></span>
-              FRONTEND DEVELOPER
+              FULLSTACK DEVELOPER
             </span>
 
             <p className="hero-intro">Hello, I'm</p>
 
             <h1>
-              Anushiya <span>R.</span>
+              <span>Anushiya.R</span>
             </h1>
 
             <h2>
@@ -138,7 +161,7 @@ function App() {
 
             <p className="hero-description">
               B.Tech Information Technology graduate with
-              professional experience in frontend development.
+              professional experience in fullstack development.
               Passionate about building modern web applications
               and creating intuitive digital experiences.
             </p>
@@ -196,7 +219,7 @@ function App() {
 
               <div className="visual-stat">
                 <span>Specialization</span>
-                <strong>Frontend Development</strong>
+                <strong>Fullstack Development</strong>
               </div>
 
               <div className="visual-stat">
@@ -227,9 +250,9 @@ function App() {
 
               <p>
                 I am an Information Technology graduate with a
-                strong interest in frontend and software development.
+                strong interest in full stack development , React developer and software development.
                 I have professional experience developing responsive
-                web applications using modern frontend technologies.
+                web applications using modern technologies.
               </p>
 
               <p>
@@ -351,18 +374,20 @@ function App() {
                   ))}
                 </div>
 
-                <div className="project-status">
-                  {project.status}
-                </div>
+                {project.status && (
+                  <div className="project-status">{project.status}</div>
+                )}
 
                 <div className="project-links">
-                  <a
-                    href={project.liveDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Demo ↗
-                  </a>
+                  {project.liveDemo && (
+                    <a
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Demo ↗
+                    </a>
+                  )}
 
                   <a
                     href={project.github}
